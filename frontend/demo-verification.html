@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BootLedger - Demo Verification (VALID vs INVALID)</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .demo-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .demo-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .demo-card h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .demo-valid h3 {
+            color: #2e7d32;
+        }
+        
+        .demo-invalid h3 {
+            color: #c62828;
+        }
+        
+        .demo-details {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .demo-details p {
+            margin: 8px 0;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .demo-details strong {
+            display: inline-block;
+            width: 130px;
+        }
+        
+        .hash-text {
+            font-family: monospace;
+            font-size: 11px;
+            word-break: break-all;
+            color: #666;
+        }
+        
+        .demo-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .demo-result.valid {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #4caf50;
+        }
+        
+        .demo-result.invalid {
+            background: #ffebee;
+            color: #c62828;
+            border: 2px solid #f44336;
+        }
+        
+        .explanation {
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .explanation strong {
+            color: #856404;
+        }
+        
+        @media (max-width: 768px) {
+            .demo-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Demo Verifikasi Hash - BootLedger</h1>
+            <a href="owner.html" class="btn btn-secondary">← Back to Owner Dashboard</a>
+        </div>
+
+        <div class="card">
+            <h2>Perbandingan Hasil Verifikasi</h2>
+            <p style="color: #666; margin-bottom: 20px;">
+                Demo ini menunjukkan perbedaan tampilan ketika hash transaksi VALID (data asli) vs INVALID (data dimanipulasi)
+            </p>
+
+            <div class="demo-container">
+                <!-- VALID CASE -->
+                <div class="demo-card demo-valid">
+                    <h3>✅ CASE 1: Hash VALID</h3>
+                    
+                    <div class="demo-details">
+                        <p><strong>Transaction ID:</strong> 0</p>
+                        <p><strong>Product:</strong> Nike Air Max</p>
+                        <p><strong>Quantity:</strong> 10</p>
+                        <p><strong>Price:</strong> 150000</p>
+                        <p><strong>Date:</strong> 11/16/2025</p>
+                        <p><strong>Hash:</strong> <span class="hash-text">0x1a2b3c4d5e6f7890abcdef1234567890abcdef1234567890abcdef1234567890</span></p>
+                        <p><strong>Submitted By:</strong> <span class="hash-text">0x6978028eFe441609857e492C85605146b323dFf7</span></p>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%;">Verify Hash</button>
+
+                    <div class="demo-result valid">
+                        ✓ Verification Result: VALID
+                    </div>
+
+                    <div class="explanation">
+                        <strong>Penjelasan:</strong><br>
+                        Hash yang tersimpan di blockchain <strong>COCOK</strong> dengan hash yang dihitung ulang dari data saat ini. 
+                        Ini berarti data <strong>TIDAK PERNAH DIUBAH</strong> sejak pertama kali disimpan. 
+                        Data transaksi ini <strong>AMAN dan TERPERCAYA</strong>.
+                    </div>
+                </div>
+
+                <!-- INVALID CASE -->
+                <div class="demo-card demo-invalid">
+                    <h3>❌ CASE 2: Hash INVALID</h3>
+                    
+                    <div class="demo-details">
+                        <p><strong>Transaction ID:</strong> 0</p>
+                        <p><strong>Product:</strong> <span style="color: #f44336;">Nike Air Max FAKE</span></p>
+                        <p><strong>Quantity:</strong> <span style="color: #f44336;">100</span> <small>(diubah dari 10)</small></p>
+                        <p><strong>Price:</strong> <span style="color: #f44336;">999999</span> <small>(diubah dari 150000)</small></p>
+                        <p><strong>Date:</strong> 11/16/2025</p>
+                        <p><strong>Hash:</strong> <span class="hash-text">0x1a2b3c4d5e6f7890abcdef1234567890abcdef1234567890abcdef1234567890</span> <small>(hash lama)</small></p>
+                        <p><strong>Submitted By:</strong> <span class="hash-text">0x6978028eFe441609857e492C85605146b323dFf7</span></p>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%;">Verify Hash</button>
+
+                    <div class="demo-result invalid">
+                        ✗ Verification Result: INVALID
+                    </div>
+
+                    <div class="explanation">
+                        <strong>Penjelasan:</strong><br>
+                        Hash yang tersimpan di blockchain <strong>TIDAK COCOK</strong> dengan hash yang dihitung ulang dari data saat ini. 
+                        Ini berarti data <strong>TELAH DIUBAH/DIMANIPULASI</strong> setelah disimpan. 
+                        Data transaksi ini <strong>TIDAK DAPAT DIPERCAYA</strong> dan terdeteksi ada manipulasi!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📚 Cara Kerja Verifikasi Hash</h2>
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 5px; line-height: 1.8;">
+                <ol style="margin-left: 20px;">
+                    <li><strong>Saat Transaksi Dibuat:</strong><br>
+                        Smart contract menghitung hash dari data: <code>keccak256(product, quantity, price, date, submitter, timestamp)</code><br>
+                        Hash ini disimpan di blockchain dan <strong>TIDAK BISA DIUBAH</strong>.
+                    </li>
+                    <br>
+                    <li><strong>Saat Verifikasi:</strong><br>
+                        Sistem menghitung ulang hash dari data yang ada saat ini, lalu membandingkan dengan hash yang tersimpan di blockchain.
+                    </li>
+                    <br>
+                    <li><strong>Hasil Verifikasi:</strong><br>
+                        • Jika hash <strong>SAMA</strong> → Data asli, tidak ada perubahan → <span style="color: #2e7d32; font-weight: bold;">VALID ✓</span><br>
+                        • Jika hash <strong>BEDA</strong> → Data telah diubah/dimanipulasi → <span style="color: #c62828; font-weight: bold;">INVALID ✗</span>
+                    </li>
+                </ol>
+            </div>
+        </div>
+            <a href="index.html" class="btn btn-secondary">← Back to Login</a>
+            <a href="owner.html" class="btn btn-primary">Go to Owner Dashboard →</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BootLedger - Owner Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Owner Dashboard</h1>
+            <div class="user-badge">
+                <span id="user-address"></span>
+                <a href="index.html" class="btn btn-small">Logout</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Sales Transactions</h2>
+            <button id="load-btn" class="btn btn-primary">Load Transactions</button>
+            <a href="demo-verification.html" class="btn btn-secondary">📺 View Demo VALID vs INVALID</a>
+            
+            <div id="transactions-container" style="display: none;">
+                <table id="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Date</th>
+                            <th>Hash</th>
+                            <th>Submitted By</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-body">
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="error" class="error-box" style="display: none;"></div>
+        </div>
+
+        <div id="verify-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Verify Transaction</h2>
+                <div id="verify-details"></div>
+                <button id="verify-btn" class="btn btn-primary">Verify Hash</button>
+                <div id="verify-result" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="owner.js"></script>
+</body>
+</html>
